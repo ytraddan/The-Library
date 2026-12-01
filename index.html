@@ -4,10 +4,113 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>the-library</title>
+    <title>The Library</title>
   </head>
+
   <body>
-    <div id="app"></div>
+    <header class="header">
+      <div class="header__icon">
+        <img src="./src/assets/book.svg" />
+      </div>
+      <div>
+        <p class="header__title">The Library</p>
+        <p class="header__description">Discover your next favorite book</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="hero">
+        <h1 class="hero__title">Discover Your Next Great Read</h1>
+        <p class="hero__description">
+          Search millions of books, build your personal library, and never lose
+          track of what to read next.
+        </p>
+      </div>
+
+      <form class="search" id="search-form">
+        <div class="search__field">
+          <img class="search__icon" src="./src/assets/search.svg" />
+
+          <input
+            class="search__input"
+            id="search-input"
+            type="text"
+            placeholder="Search for books by title or author..."
+          />
+        </div>
+        <button class="button--primary" type="submit">Search</button>
+      </form>
+
+      <div class="content">
+        <ul class="search-results" id="search-results">
+          <li class="card">
+            <img
+              class="card__image"
+              src="https://picsum.dev/300/450"
+              alt="The Great Gatsby cover"
+            />
+            <button class="button--heart" type="button">
+              <img class="button--heart__icon" src="./src/assets/heart.svg" />
+            </button>
+            <div class="card__info">
+              <h3 class="card__title">The Great Gatsby</h3>
+              <p class="card__author">F. Scott Fitzgerald</p>
+              <p class="card__year">1925</p>
+            </div>
+          </li>
+        </ul>
+
+        <aside class="favorites">
+          <div class="favorites__header">
+            <div class="favorites__icon-wrapper">
+              <img
+                class="favorites__icon"
+                src="./src/assets/heart-green.svg"
+                alt=""
+              />
+            </div>
+            <div>
+              <h2 class="favorites__title">Favorites</h2>
+              <p class="favorites__count" id="favorites-count">3 books saved</p>
+            </div>
+          </div>
+
+          <ul class="favorites__list" id="favorites-list">
+            <li class="favorite-item">
+              <img
+                class="favorite-item__image"
+                src="https://picsum.dev/300/450"
+                alt="The Great Gatsby cover"
+              />
+              <div class="favorite-item__info">
+                <h3 class="favorite-item__title">The Great Gatsby</h3>
+                <p class="favorite-item__author">F. Scott Fitzgerald</p>
+                <p class="favorite-item__year">1925</p>
+              </div>
+              <button class="button--heart" type="button">
+                <img
+                  class="button--heart__icon"
+                  src="./src/assets/heart-red-filled.svg"
+                />
+              </button>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Powered by
+        <a
+          href="https://openlibrary.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open Library</a
+        >
+      </p>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
