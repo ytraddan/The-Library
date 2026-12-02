@@ -10,7 +10,7 @@
   <body>
     <header class="header">
       <div class="header__icon">
-        <img src="./src/assets/book.svg" />
+        <img src="./src/assets/book.svg" alt="" />
       </div>
       <div>
         <p class="header__title">The Library</p>
@@ -29,36 +29,24 @@
 
       <form class="search" id="search-form">
         <div class="search__field">
-          <img class="search__icon" src="./src/assets/search.svg" />
+          <img class="search__icon" src="./src/assets/search.svg" alt="" />
 
           <input
             class="search__input"
             id="search-input"
             type="text"
+            aria-label="Search for books by title or author"
             placeholder="Search for books by title or author..."
           />
         </div>
-        <button class="button--primary" type="submit">Search</button>
+        <button class="button button--primary" type="submit">Search</button>
       </form>
 
       <div class="content">
-        <ul class="search-results" id="search-results">
-          <li class="card">
-            <img
-              class="card__image"
-              src="https://picsum.dev/300/450"
-              alt="The Great Gatsby cover"
-            />
-            <button class="button--heart" type="button">
-              <img class="button--heart__icon" src="./src/assets/heart.svg" />
-            </button>
-            <div class="card__info">
-              <h3 class="card__title">The Great Gatsby</h3>
-              <p class="card__author">F. Scott Fitzgerald</p>
-              <p class="card__year">1925</p>
-            </div>
-          </li>
-        </ul>
+        <div>
+          <p class="search-status" id="search-status"></p>
+          <ul class="search-results" id="search-results"></ul>
+        </div>
 
         <aside class="favorites">
           <div class="favorites__header">
@@ -71,30 +59,13 @@
             </div>
             <div>
               <h2 class="favorites__title">Favorites</h2>
-              <p class="favorites__count" id="favorites-count">3 books saved</p>
+              <p class="favorites__count" id="favorites-count">0 books saved</p>
             </div>
           </div>
-
-          <ul class="favorites__list" id="favorites-list">
-            <li class="favorite-item">
-              <img
-                class="favorite-item__image"
-                src="https://picsum.dev/300/450"
-                alt="The Great Gatsby cover"
-              />
-              <div class="favorite-item__info">
-                <h3 class="favorite-item__title">The Great Gatsby</h3>
-                <p class="favorite-item__author">F. Scott Fitzgerald</p>
-                <p class="favorite-item__year">1925</p>
-              </div>
-              <button class="button--heart" type="button">
-                <img
-                  class="button--heart__icon"
-                  src="./src/assets/heart-red-filled.svg"
-                />
-              </button>
-            </li>
-          </ul>
+          <div class="favorites__content">
+            <p class="favorites__status" id="favorites-status"></p>
+            <ul class="favorites__list" id="favorites-list"></ul>
+          </div>
         </aside>
       </div>
     </main>
