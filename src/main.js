@@ -1,60 +1,120 @@
-import './style.css'
-import heroImg from './assets/hero.png'
-import javascriptLogo from './assets/javascript.svg'
-import viteLogo from './assets/vite.svg'
-import { setupCounter } from './counter.js'
+import { getFavorites, saveFavorites } from "@/utils/localStorage";
+import { createBookCard } from "@/components/bookCard";
+import { createFavoriteItem } from "@/components/favoriteItem";
+import { searchBooks } from "@/api/openLibrary";
+import { MIN_QUERY_LENGTH } from "@/constants";
+import "@/style.css";
 
-document.querySelector('#app').innerHTML = `
-<section id="center">
-  <div class="hero">
-    <img src="${heroImg}" class="base" width="170" height="179">
-    <img src="${javascriptLogo}" class="framework" alt="JavaScript logo"/>
-    <img src="${viteLogo}" class="vite" alt="Vite logo" />
-  </div>
-  <div>
-    <h1>Get started</h1>
-    <p>Edit <code>src/main.js</code> and save to test <code>HMR</code></p>
-  </div>
-  <button id="counter" type="button" class="counter"></button>
-</section>
+const searchForm = document.getElementById("search-form");
+const searchInput = document.getElementById("search-input");
+const searchStatus = document.getElementById("search-status");
+const searchResults = document.getElementById("search-results");
+const favoritesList = document.getElementById("favorites-list");
+const favoritesCount = document.getElementById("favorites-count");
+const favoritesStatus = document.getElementById("favorites-status");
 
-<div class="ticks"></div>
+let books = [];
+let favorites = getFavorites();
 
-<section id="next-steps">
-  <div id="docs">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#documentation-icon"></use></svg>
-    <h2>Documentation</h2>
-    <p>Your questions, answered</p>
-    <ul>
-      <li>
-        <a href="https://vite.dev/" target="_blank">
-          <img class="logo" src="${viteLogo}" alt="" />
-          Explore Vite
-        </a>
-      </li>
-      <li>
-        <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-          <img class="button-icon" src="${javascriptLogo}" alt="">
-          Learn more
-        </a>
-      </li>
-    </ul>
-  </div>
-  <div id="social">
-    <svg class="icon" role="presentation" aria-hidden="true"><use href="/icons.svg#social-icon"></use></svg>
-    <h2>Connect with us</h2>
-    <p>Join the Vite community</p>
-    <ul>
-      <li><a href="https://github.com/vitejs/vite" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#github-icon"></use></svg>GitHub</a></li>
-      <li><a href="https://chat.vite.dev/" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#discord-icon"></use></svg>Discord</a></li>
-      <li><a href="https://x.com/vite_js" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#x-icon"></use></svg>X.com</a></li>
-      <li><a href="https://bsky.app/profile/vite.dev" target="_blank"><svg class="button-icon" role="presentation" aria-hidden="true"><use href="/icons.svg#bluesky-icon"></use></svg>Bluesky</a></li>
-    </ul>
-  </div>
-</section>
+function isFavorite(id) {
+  return favorites.some((favorite) => favorite.id === id);
+}
 
-<div class="ticks"></div>
-<section id="spacer"></section>
-`
+function showFavoritesStatus(text) {
+  favoritesStatus.textContent = text;
+}
 
-setupCounter(document.querySelector('#counter'))
+function showSearchStatus(text, isError = false) {
+  searchStatus.textContent = text;
+
+  if (isError) {
+    searchStatus.classList.add("error");
+  } else {
+    searchStatus.classList.remove("error");
+  }
+}
+
+function renderBooks() {
+  searchResults.innerHTML = books
+    .map((book) => createBookCard(book, isFavorite(book.id)))
+    .join("");
+}
+
+function renderFavorites() {
+  if (favorites.length === 0) {
+    showFavoritesStatus("No favorites yet");
+  } else {
+    showFavoritesStatus("");
+  }
+
+  favoritesList.innerHTML = favorites
+    .map((book) => createFavoriteItem(book))
+    .join("");
+
+  const isOneItem = favorites.length === 1;
+  favoritesCount.textContent = `${favorites.length} book${isOneItem ? "" : "s"} saved`;
+}
+
+async function handleSearch(event) {
+  event.preventDefault();
+
+  books = [];
+  renderBooks();
+
+  const query = searchInput.value.trim();
+
+  if (query === "") {
+    showSearchStatus("Please enter search query", true);
+    return;
+  }
+
+  if (query.length < MIN_QUERY_LENGTH) {
+    showSearchStatus(
+      `Search query must be at least ${MIN_QUERY_LENGTH} characters long`,
+      true,
+    );
+    return;
+  }
+
+  try {
+    showSearchStatus("Loading...");
+    books = await searchBooks(query);
+
+    if (books.length === 0) {
+      showSearchStatus("No books found");
+      return;
+    }
+
+    showSearchStatus("");
+    renderBooks();
+  } catch (e) {
+    showSearchStatus(`Network error: ${e.message}`, true);
+  }
+}
+
+function handleFavoriteButtonClick(e) {
+  const button = e.target.closest(".button--heart");
+
+  if (!button) {
+    return;
+  }
+
+  const id = button.dataset.id;
+
+  if (isFavorite(id)) {
+    favorites = favorites.filter((favorite) => favorite.id !== id);
+  } else {
+    const book = books.find((book) => book.id === id);
+    favorites.push(book);
+  }
+
+  saveFavorites(favorites);
+  renderFavorites();
+  renderBooks();
+}
+
+searchForm.addEventListener("submit", handleSearch);
+searchResults.addEventListener("click", handleFavoriteButtonClick);
+favoritesList.addEventListener("click", handleFavoriteButtonClick);
+
+renderFavorites();
