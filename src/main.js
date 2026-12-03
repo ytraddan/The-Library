@@ -3,7 +3,7 @@ import { createBookCard } from "@/components/bookCard";
 import { createFavoriteItem } from "@/components/favoriteItem";
 import { searchBooks } from "@/api/openLibrary";
 import { MIN_QUERY_LENGTH } from "@/constants";
-import "@/style.css";
+import "./style.css";
 
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
@@ -11,17 +11,12 @@ const searchStatus = document.getElementById("search-status");
 const searchResults = document.getElementById("search-results");
 const favoritesList = document.getElementById("favorites-list");
 const favoritesCount = document.getElementById("favorites-count");
-const favoritesStatus = document.getElementById("favorites-status");
 
 let books = [];
 let favorites = getFavorites();
 
 function isFavorite(id) {
   return favorites.some((favorite) => favorite.id === id);
-}
-
-function showFavoritesStatus(text) {
-  favoritesStatus.textContent = text;
 }
 
 function showSearchStatus(text, isError = false) {
@@ -41,12 +36,6 @@ function renderBooks() {
 }
 
 function renderFavorites() {
-  if (favorites.length === 0) {
-    showFavoritesStatus("No favorites yet");
-  } else {
-    showFavoritesStatus("");
-  }
-
   favoritesList.innerHTML = favorites
     .map((book) => createFavoriteItem(book))
     .join("");
