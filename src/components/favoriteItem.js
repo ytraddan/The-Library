@@ -25,7 +25,7 @@ export function createFavoriteItem(book) {
       data-id="${book.id}"
       aria-label="Remove from favorites"
     >
-      <img class="button_icon" src="${heartFilledIcon}" alt="" />
+      <img class="button__icon" src="${heartFilledIcon}" alt="" />
     </button>
   </li>`;
 }
