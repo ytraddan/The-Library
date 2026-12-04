@@ -1,0 +1,25 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-12) var(--page-padding);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__icon {
+  background-color: var(--green);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+}
+
+.header__description {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.header__title {
+  color: var(--title);
+  font-family: var(--font-title);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}

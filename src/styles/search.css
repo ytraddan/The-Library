@@ -1,0 +1,66 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: var(--search-width);
+}
+
+.search__field {
+  flex-grow: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search__input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-12);
+  padding-left: var(--space-56);
+  background-color: var(--surface);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.search__input:hover,
+.search__input:focus {
+  border-color: var(--border-active);
+}
+
+.search__icon {
+  position: absolute;
+  left: 22px;
+  pointer-events: none;
+}
+
+.search-status {
+  color: var(--yellow);
+  font-size: var(--font-size-lg);
+  text-align: center;
+}
+
+.error {
+  color: var(--red);
+}
+
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-width), 1fr));
+  gap: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .search-results {
+    gap: var(--space-24);
+  }
+}
+
+@media (min-width: 1024px) {
+  .search-status {
+    margin-left: var(--favorites-width);
+  }
+}

@@ -1,0 +1,7 @@
+.footer {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-20) var(--space-24);
+  border-top: 1px solid var(--border);
+  font-weight: var(--font-weight-medium);
+}

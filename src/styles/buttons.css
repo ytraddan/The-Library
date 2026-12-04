@@ -1,0 +1,32 @@
+.button {
+  transition: opacity var(--transition-fast);
+}
+
+.button:hover {
+  opacity: 90%;
+}
+
+.button__icon {
+  width: 18px;
+  height: 18px;
+}
+
+.button--primary {
+  color: var(--text-button);
+  font-size: var(--font-size-sm);
+  background-color: var(--green);
+  padding: var(--space-12) var(--space-28);
+  border-radius: var(--radius-lg);
+}
+
+.button--theme {
+  margin-left: auto;
+  padding: var(--space-8);
+}
+
+.button--heart {
+  background-color: var(--surface);
+  border-radius: var(--radius-full);
+  padding: var(--space-8);
+  flex-shrink: 0;
+}

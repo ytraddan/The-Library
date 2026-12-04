@@ -1,0 +1,52 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.card__info {
+  padding: var(--space-16);
+}
+
+.card__cover {
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+
+.card__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 2/3;
+  background-color: var(--secondary);
+}
+
+.card__title {
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__author {
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card__year {
+  font-size: var(--font-size-sm);
+}
+
+.card .button--heart {
+  position: absolute;
+  right: var(--space-12);
+  top: var(--space-12);
+}

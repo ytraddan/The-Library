@@ -1,0 +1,28 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.hero__title {
+  text-align: center;
+  font-size: var(--font-size-2xl);
+}
+
+.hero__description {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .hero {
+    width: min-content;
+  }
+
+  .hero__title {
+    white-space: nowrap;
+    font-size: var(--font-size-3xl);
+  }
+}
