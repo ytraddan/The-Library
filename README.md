@@ -37,8 +37,9 @@ npm run build
 src/api                # Open Library API requests
 src/assets             # SVG icons
 src/components         # Markup render functions
+src/styles             # CSS files
 src/utils              # Utility functions
 src/constants.js       # Variables for API and localStorage
 src/main.js            # App entry point
-src/style.css          # Style rules
+src/style.css          # Main stylesheet
 ```
