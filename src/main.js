@@ -10,7 +10,11 @@ import { searchBooks } from "@/api/openLibrary";
 import { MIN_QUERY_LENGTH } from "@/constants";
 import moonIcon from "@/assets/moon.svg";
 import sunIcon from "@/assets/sun.svg";
-import "./style.css";
+import styles from "./style.css?inline";
+
+const styleElement = document.createElement("style");
+styleElement.textContent = styles;
+document.head.appendChild(styleElement);
 
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
