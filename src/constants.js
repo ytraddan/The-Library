@@ -6,3 +6,4 @@ export const BOOKS_LIMIT = 10;
 export const MIN_QUERY_LENGTH = 3;
 
 export const FAVORITES_KEY = "favorites";
+export const THEME_KEY = "theme";

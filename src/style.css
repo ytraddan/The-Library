@@ -3,6 +3,8 @@
 /* variables */
 
 :root {
+  color-scheme: light;
+
   --white: #ffffff;
   --green: #27694d;
   --yellow: #daa520;
@@ -58,6 +60,24 @@
   --content-width: 1700px;
   --favorites-width: 320px;
   --card-width: 140px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --white: #110f0c;
+  --brown: #d9cfc2;
+  --black: #ece6dd;
+
+  --title: #f2ede6;
+  --text: #a89f94;
+  --border: #3a342d;
+
+  --background: #171411;
+  --card: #1f1b17;
+  --secondary: #2a2520;
+  --shadow: #0d0b09;
+  --favorite: #1e2a25;
 }
 
 /* base styles */
@@ -146,6 +166,11 @@ body {
   background-color: var(--green);
   padding: var(--gap-12) var(--gap-28);
   border-radius: var(--radius-lg);
+}
+
+.button--theme {
+  margin-left: auto;
+  padding: var(--gap-8);
 }
 
 .button--heart {

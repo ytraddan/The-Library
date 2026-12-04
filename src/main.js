@@ -1,8 +1,15 @@
-import { getFavorites, saveFavorites } from "@/utils/localStorage";
+import {
+  getFavorites,
+  saveFavorites,
+  saveTheme,
+  getTheme,
+} from "@/utils/localStorage";
 import { createBookCard } from "@/components/bookCard";
 import { createFavoriteItem } from "@/components/favoriteItem";
 import { searchBooks } from "@/api/openLibrary";
 import { MIN_QUERY_LENGTH } from "@/constants";
+import moonIcon from "@/assets/moon.svg";
+import sunIcon from "@/assets/sun.svg";
 import "./style.css";
 
 const searchForm = document.getElementById("search-form");
@@ -11,9 +18,12 @@ const searchStatus = document.getElementById("search-status");
 const searchResults = document.getElementById("search-results");
 const favoritesList = document.getElementById("favorites-list");
 const favoritesCount = document.getElementById("favorites-count");
+const themeButton = document.getElementById("theme-button");
+const themeIcon = document.getElementById("theme-icon");
 
 let books = [];
 let favorites = getFavorites();
+let theme = getTheme();
 
 function isFavorite(id) {
   return favorites.some((favorite) => favorite.id === id);
@@ -42,6 +52,18 @@ function renderFavorites() {
 
   const isOneItem = favorites.length === 1;
   favoritesCount.textContent = `${favorites.length} book${isOneItem ? "" : "s"} saved`;
+}
+
+function renderTheme() {
+  document.documentElement.dataset.theme = theme;
+
+  if (theme === "dark") {
+    themeIcon.src = sunIcon;
+    themeButton.setAttribute("aria-label", "Switch to light theme");
+  } else {
+    themeIcon.src = moonIcon;
+    themeButton.setAttribute("aria-label", "Switch to dark theme");
+  }
 }
 
 async function handleSearch(event) {
@@ -102,8 +124,16 @@ function handleFavoriteButtonClick(e) {
   renderBooks();
 }
 
+function handleThemeButtonClick() {
+  theme = theme === "dark" ? "light" : "dark";
+  saveTheme(theme);
+  renderTheme();
+}
+
 searchForm.addEventListener("submit", handleSearch);
 searchResults.addEventListener("click", handleFavoriteButtonClick);
 favoritesList.addEventListener("click", handleFavoriteButtonClick);
+themeButton.addEventListener("click", handleThemeButtonClick);
 
 renderFavorites();
+renderTheme();
