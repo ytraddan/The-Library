@@ -17,7 +17,7 @@ function formatBook(book) {
     id: book.key,
     coverId: book.cover_i || null,
     title: book.title || "Unknown title",
-    author: book.author_name?.join(", ") || "Unknown author",
+    authors: book.author_name || [],
     year: book.first_publish_year || "Unknown year",
   };
 }

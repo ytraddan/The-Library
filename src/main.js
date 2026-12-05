@@ -18,6 +18,7 @@ styleElement.textContent = styles;
 document.head.appendChild(styleElement);
 
 const searchInput = document.getElementById("search-input");
+const authorSelect = document.getElementById("author-select");
 const searchStatus = document.getElementById("search-status");
 const searchResults = document.getElementById("search-results");
 const favoritesList = document.getElementById("favorites-list");
@@ -27,6 +28,7 @@ const themeIcon = document.getElementById("theme-icon");
 
 let books = [];
 let lastQuery = "";
+let selectedAuthor = "";
 let favorites = getFavorites();
 let theme = getTheme();
 
@@ -45,9 +47,39 @@ function showSearchStatus(text, isError = false) {
 }
 
 function renderBooks() {
-  searchResults.innerHTML = books
+  let filteredBooks = books;
+
+  if (selectedAuthor !== "") {
+    filteredBooks = books.filter((book) =>
+      book.authors.includes(selectedAuthor),
+    );
+  }
+  searchResults.innerHTML = filteredBooks
     .map((book) => createBookCard(book, isFavorite(book.id)))
     .join("");
+}
+
+function renderAuthors() {
+  authorSelect.innerHTML = "";
+  const allAuthors = document.createElement("option");
+  allAuthors.text = "All authors";
+  allAuthors.value = "";
+  authorSelect.appendChild(allAuthors);
+
+  const authors = new Set();
+  books.forEach((book) =>
+    book.authors.forEach((author) => authors.add(author)),
+  );
+
+  authors.forEach((author) => {
+    const authorOption = document.createElement("option");
+    authorOption.text = author;
+    authorOption.value = author;
+    authorSelect.appendChild(authorOption);
+  });
+
+  authorSelect.value = selectedAuthor;
+  authorSelect.disabled = authors.size === 0;
 }
 
 function renderFavorites() {
@@ -73,7 +105,9 @@ function renderTheme() {
 
 async function handleInput() {
   books = [];
+  selectedAuthor = "";
   renderBooks();
+  renderAuthors();
 
   const query = searchInput.value.trim();
   lastQuery = query;
@@ -107,6 +141,7 @@ async function handleInput() {
     }
 
     showSearchStatus("");
+    renderAuthors();
     renderBooks();
   } catch (e) {
     if (query !== lastQuery) {
@@ -143,9 +178,15 @@ function handleThemeButtonClick() {
   renderTheme();
 }
 
+function handleAuthorChange() {
+  selectedAuthor = authorSelect.value;
+  renderBooks();
+}
+
 const debouncedHandleInput = debounce(handleInput, 300);
 
 searchInput.addEventListener("input", debouncedHandleInput);
+authorSelect.addEventListener("change", handleAuthorChange);
 searchResults.addEventListener("click", handleFavoriteButtonClick);
 favoritesList.addEventListener("click", handleFavoriteButtonClick);
 themeButton.addEventListener("click", handleThemeButtonClick);

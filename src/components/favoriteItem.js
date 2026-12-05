@@ -1,7 +1,8 @@
-import { getCoverUrl } from "@/utils/helpers";
+import { getCoverUrl, formatAuthors } from "@/utils/helpers";
 import heartFilledIcon from "@/assets/heart-red-filled.svg";
 
 export function createFavoriteItem(book) {
+  const authors = formatAuthors(book.authors);
   const cover = book.coverId
     ? `<img
         class="favorite-item__cover"
@@ -16,7 +17,7 @@ export function createFavoriteItem(book) {
     ${cover}
     <div class="favorite-item__info">
       <h3 class="favorite-item__title">${book.title}</h3>
-      <p class="favorite-item__author">${book.author}</p>
+      <p class="favorite-item__author">${authors}</p>
       <p class="favorite-item__year">${book.year}</p>
     </div>
     <button

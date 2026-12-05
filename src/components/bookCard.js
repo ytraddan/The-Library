@@ -1,9 +1,10 @@
-import { getCoverUrl } from "@/utils/helpers";
+import { getCoverUrl, formatAuthors } from "@/utils/helpers";
 import heartIcon from "@/assets/heart.svg";
 import heartFilledIcon from "@/assets/heart-red-filled.svg";
 
 export function createBookCard(book, isFavorite) {
   const icon = isFavorite ? heartFilledIcon : heartIcon;
+  const authors = formatAuthors(book.authors);
 
   const cover = book.coverId
     ? `<img
@@ -19,7 +20,7 @@ export function createBookCard(book, isFavorite) {
     ${cover}
     <div class="card__info">
       <h3 class="card__title">${book.title}</h3>
-      <p class="card__author">${book.author}</p>
+      <p class="card__author">${authors}</p>
       <p class="card__year">${book.year}</p>
     </div>
     <button

@@ -37,6 +37,31 @@
   pointer-events: none;
 }
 
+.search__select {
+  appearance: none;
+  width: 150px;
+  color: var(--text-button);
+  font-size: var(--font-size-sm);
+  background-color: var(--green);
+  padding: var(--space-12) var(--space-16);
+  border: none;
+  border-radius: var(--radius-lg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+
+.search__select:hover {
+  opacity: 90%;
+}
+
+.search__select:disabled {
+  opacity: 60%;
+  pointer-events: none;
+}
+
 .search-status {
   color: var(--yellow);
   font-size: var(--font-size-lg);
