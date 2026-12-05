@@ -11,15 +11,9 @@
   height: 18px;
 }
 
-.button--primary {
-  color: var(--text-button);
-  font-size: var(--font-size-sm);
-  background-color: var(--green);
-  padding: var(--space-12) var(--space-28);
-  border-radius: var(--radius-lg);
-}
-
 .button--theme {
+  background-color: var(--green);
+  border-radius: var(--radius-lg);
   margin-left: auto;
   padding: var(--space-8);
 }

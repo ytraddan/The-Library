@@ -4,6 +4,7 @@ import {
   saveTheme,
   getTheme,
 } from "@/utils/localStorage";
+import { debounce } from "@/utils/helpers";
 import { createBookCard } from "@/components/bookCard";
 import { createFavoriteItem } from "@/components/favoriteItem";
 import { searchBooks } from "@/api/openLibrary";
@@ -16,7 +17,6 @@ const styleElement = document.createElement("style");
 styleElement.textContent = styles;
 document.head.appendChild(styleElement);
 
-const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("search-input");
 const searchStatus = document.getElementById("search-status");
 const searchResults = document.getElementById("search-results");
@@ -26,6 +26,7 @@ const themeButton = document.getElementById("theme-button");
 const themeIcon = document.getElementById("theme-icon");
 
 let books = [];
+let lastQuery = "";
 let favorites = getFavorites();
 let theme = getTheme();
 
@@ -70,13 +71,12 @@ function renderTheme() {
   }
 }
 
-async function handleSearch(e) {
-  e.preventDefault();
-
+async function handleInput() {
   books = [];
   renderBooks();
 
   const query = searchInput.value.trim();
+  lastQuery = query;
 
   if (query === "") {
     showSearchStatus("Please enter search query", true);
@@ -93,7 +93,13 @@ async function handleSearch(e) {
 
   try {
     showSearchStatus("Loading...");
-    books = await searchBooks(query);
+    const results = await searchBooks(query);
+
+    if (query !== lastQuery) {
+      return;
+    }
+
+    books = results;
 
     if (books.length === 0) {
       showSearchStatus("No books found");
@@ -103,6 +109,9 @@ async function handleSearch(e) {
     showSearchStatus("");
     renderBooks();
   } catch (e) {
+    if (query !== lastQuery) {
+      return;
+    }
     showSearchStatus(`Something went wrong: ${e.message}`, true);
   }
 }
@@ -134,7 +143,9 @@ function handleThemeButtonClick() {
   renderTheme();
 }
 
-searchForm.addEventListener("submit", handleSearch);
+const debouncedHandleInput = debounce(handleInput, 300);
+
+searchInput.addEventListener("input", debouncedHandleInput);
 searchResults.addEventListener("click", handleFavoriteButtonClick);
 favoritesList.addEventListener("click", handleFavoriteButtonClick);
 themeButton.addEventListener("click", handleThemeButtonClick);
