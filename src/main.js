@@ -70,8 +70,8 @@ function renderTheme() {
   }
 }
 
-async function handleSearch(event) {
-  event.preventDefault();
+async function handleSearch(e) {
+  e.preventDefault();
 
   books = [];
   renderBooks();
@@ -103,7 +103,7 @@ async function handleSearch(event) {
     showSearchStatus("");
     renderBooks();
   } catch (e) {
-    showSearchStatus(`Network error: ${e.message}`, true);
+    showSearchStatus(`Something went wrong: ${e.message}`, true);
   }
 }
 
