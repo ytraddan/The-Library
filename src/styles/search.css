@@ -39,7 +39,7 @@
 
 .search__select {
   appearance: none;
-  width: 150px;
+  width: 110px;
   color: var(--text-button);
   font-size: var(--font-size-sm);
   background-color: var(--green);
@@ -79,6 +79,10 @@
 }
 
 @media (min-width: 640px) {
+  .search__select {
+    width: 150px;
+  }
+
   .search-results {
     gap: var(--space-24);
   }
