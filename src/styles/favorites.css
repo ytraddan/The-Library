@@ -97,6 +97,7 @@
 
 @media (min-width: 1024px) {
   .favorites {
+    /* Make the height equal to search results column */
     min-height: 100%;
     height: 0;
   }

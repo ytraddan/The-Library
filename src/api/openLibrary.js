@@ -1,6 +1,8 @@
 import { API_URL, BOOKS_FIELDS, BOOKS_LIMIT } from "@/constants";
 
 export async function searchBooks(query) {
+  // Encode query for a safe url
+  // Only request fields that are being used
   const url = `${API_URL}/search.json?q=${encodeURIComponent(query)}&fields=${BOOKS_FIELDS}&limit=${BOOKS_LIMIT}`;
   const res = await fetch(url);
 
@@ -12,6 +14,7 @@ export async function searchBooks(query) {
   return data.docs.map(formatBook);
 }
 
+// Used to format response with easier to read properties and provide fallbacks
 function formatBook(book) {
   return {
     id: book.key,

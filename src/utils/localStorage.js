@@ -14,6 +14,7 @@ export function saveFavorites(books) {
 }
 
 export function getTheme() {
+  // If there is no saved theme use system one
   const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";

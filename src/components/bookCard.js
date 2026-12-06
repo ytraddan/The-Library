@@ -6,6 +6,7 @@ export function createBookCard(book, isFavorite) {
   const icon = isFavorite ? heartFilledIcon : heartIcon;
   const authors = formatAuthors(book.authors);
 
+  // If cover is missing use fallback
   const cover = book.coverId
     ? `<img
         class="card__cover"

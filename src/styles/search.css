@@ -88,6 +88,7 @@
   }
 }
 
+/* Align status to the center on desktop*/
 @media (min-width: 1024px) {
   .search-status {
     margin-left: var(--favorites-width);

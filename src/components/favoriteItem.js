@@ -3,6 +3,8 @@ import heartFilledIcon from "@/assets/heart-red-filled.svg";
 
 export function createFavoriteItem(book) {
   const authors = formatAuthors(book.authors);
+
+  // If cover is missing use fallback
   const cover = book.coverId
     ? `<img
         class="favorite-item__cover"

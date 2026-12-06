@@ -53,6 +53,7 @@ body {
   font-weight: var(--font-weight-regular);
 }
 
+/* Make the element hidden and only available for screen readers */
 .sr-only {
   position: absolute;
   width: 1px;
